@@ -1,0 +1,100 @@
+2026-02-20 20:31:06,082 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:31:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:31:36,135 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:31:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:32:06,185 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:32:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:32:07,872 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:32:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:32:36,235 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:32:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:33:06,290 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:33:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:33:36,348 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:33:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:34:06,399 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:34:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:34:36,466 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:34:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:35:06,516 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:35:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:35:09,879 [INFO] services.hubspot_api_service: Validating HubSpot access credentials...
+2026-02-20 20:35:09,879 [DEBUG] services.hubspot_api_service: Access token configured
+2026-02-20 20:35:09,901 [DEBUG] urllib3.connectionpool: Starting new HTTPS connection (1): api.hubapi.com:443
+2026-02-20 20:35:10,382 [DEBUG] urllib3.connectionpool: https://api.hubapi.com:443 "GET /account-info/v3/details HTTP/1.1" 200 None
+2026-02-20 20:35:10,393 [INFO] services.hubspot_api_service: Credentials valid. HubSpot Portal ID: 147850190
+2026-02-20 20:35:10,423 [INFO] services.job_service: Job created: final-scan-001
+2026-02-20 20:35:10,446 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:35:10] "[35m[1mPOST /api/v1/scan/start HTTP/1.1[0m" 202 -
+2026-02-20 20:35:10,451 [INFO] services.job_service: Job final-scan-001 status → running
+2026-02-20 20:35:10,453 [INFO] services.extraction_service: [final-scan-001] Starting hubspot_deals extraction for org=147850190
+2026-02-20 20:35:10,454 [INFO] services.extraction_service: [final-scan-001] Using DLT dataset/schema: hubspot_deals_147850190
+2026-02-20 20:35:10,584 [INFO] services.extraction_service: [final-scan-001] Running DLT pipeline
+2026-02-20 20:35:10,751 [INFO] services.data_source: Extracting deal property definitions
+2026-02-20 20:35:10,751 [DEBUG] services.hubspot_api_service: Access token configured
+2026-02-20 20:35:10,751 [DEBUG] services.hubspot_api_service: Fetching deal properties schema
+2026-02-20 20:35:10,987 [DEBUG] urllib3.connectionpool: https://api.hubapi.com:443 "GET /crm/v3/properties/deals HTTP/1.1" 200 None
+2026-02-20 20:35:11,003 [INFO] services.hubspot_api_service: Retrieved 199 deal property definitions
+2026-02-20 20:35:11,007 [INFO] services.data_source: Starting fresh deals extraction
+2026-02-20 20:35:11,007 [DEBUG] services.hubspot_api_service: Access token configured
+2026-02-20 20:35:11,007 [DEBUG] services.hubspot_api_service: Fetching deal properties schema
+2026-02-20 20:35:11,213 [DEBUG] urllib3.connectionpool: https://api.hubapi.com:443 "GET /crm/v3/properties/deals HTTP/1.1" 200 None
+2026-02-20 20:35:11,217 [INFO] services.hubspot_api_service: Retrieved 199 deal property definitions
+2026-02-20 20:35:11,218 [INFO] services.data_source: Extracting 14 deal properties
+2026-02-20 20:35:11,218 [DEBUG] services.data_source: Fetching deals page 1 (after=None)
+2026-02-20 20:35:11,218 [DEBUG] services.hubspot_api_service: Access token configured
+2026-02-20 20:35:11,218 [DEBUG] services.hubspot_api_service: Fetching deals: limit=100, after=None, archived=False
+2026-02-20 20:35:11,600 [DEBUG] urllib3.connectionpool: https://api.hubapi.com:443 "GET /crm/v3/objects/deals?limit=100&properties=hs_lastmodifieddate%2Cpipeline%2Cdealname%2Chs_is_closed_won%2Chubspot_owner_id%2Cdescription%2Cclosedate%2Camount%2Ccreatedate%2Cdealtype%2Chs_is_closed%2Chs_deal_stage_probability%2Cnum_associated_contacts%2Cdealstage&archived=false HTTP/1.1" 200 751
+2026-02-20 20:35:11,608 [DEBUG] services.hubspot_api_service: Retrieved 5 deals. Next cursor: none
+2026-02-20 20:35:11,610 [DEBUG] services.data_source: Page 1 done — 5 deals, 5 total
+2026-02-20 20:35:11,610 [INFO] services.data_source: Deals extraction complete — 5 deals across 1 pages
+2026-02-20 20:35:11,630 [INFO] services.data_source: Deal properties extraction complete — 199 properties
+2026-02-20 20:35:11,703 [DEBUG] urllib3.connectionpool: Resetting dropped connection: telemetry.scalevector.ai
+2026-02-20 20:35:11,828 [DEBUG] urllib3.connectionpool: https://telemetry.scalevector.ai:443 "POST / HTTP/1.1" 204 0
+2026-02-20 20:35:12,179 [DEBUG] urllib3.connectionpool: https://telemetry.scalevector.ai:443 "POST / HTTP/1.1" 204 0
+2026-02-20 20:35:12,302 [INFO] services.extraction_service: [final-scan-001] Extraction complete — 0 records loaded
+2026-02-20 20:35:12,306 [INFO] services.job_service: Job final-scan-001 status → completed
+2026-02-20 20:35:12,317 [DEBUG] urllib3.connectionpool: https://telemetry.scalevector.ai:443 "POST / HTTP/1.1" 204 0
+2026-02-20 20:35:12,333 [DEBUG] urllib3.connectionpool: https://telemetry.scalevector.ai:443 "POST / HTTP/1.1" 204 0
+2026-02-20 20:35:36,574 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:35:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:36:06,626 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:36:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:36:36,682 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:36:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:37:06,734 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:37:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:37:13,314 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:37:13] "GET /api/v1/scan/final-scan-001/status HTTP/1.1" 200 -
+2026-02-20 20:37:36,780 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:37:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:37:56,834 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:37:56] "GET /api/v1/scan/final-scan-001/status HTTP/1.1" 200 -
+2026-02-20 20:38:06,841 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:38:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:38:36,896 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:38:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:39:06,945 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:39:06] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:39:36,996 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:39:36] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:40:07,051 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:40:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:40:23,600 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:40:23] "GET /api/v1/scan/final-scan-001/result?per_page=100 HTTP/1.1" 200 -
+2026-02-20 20:40:37,106 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:40:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:41:07,162 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:41:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:41:37,212 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:41:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:42:07,262 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:42:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:42:37,309 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:42:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:42:45,945 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:42:45] "GET /api/v1/scan/final-scan-001/result?per_page=100 HTTP/1.1" 200 -
+2026-02-20 20:43:07,362 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:43:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:43:37,420 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:43:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:44:07,465 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:44:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:44:37,543 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:44:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:44:37,615 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "GET /docs/ HTTP/1.1" 200 -
+2026-02-20 20:44:37,662 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "[36mGET /flasgger_static/lib/jquery.min.js HTTP/1.1[0m" 304 -
+2026-02-20 20:44:37,663 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "[36mGET /flasgger_static/swagger-ui.css HTTP/1.1[0m" 304 -
+2026-02-20 20:44:37,663 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "[36mGET /flasgger_static/swagger-ui-bundle.js HTTP/1.1[0m" 304 -
+2026-02-20 20:44:37,664 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "[36mGET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1[0m" 304 -
+2026-02-20 20:44:37,861 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "[36mGET /flasgger_static/favicon-32x32.png HTTP/1.1[0m" 304 -
+2026-02-20 20:44:37,961 [INFO] werkzeug: 172.18.0.1 - - [20/Feb/2026 20:44:37] "GET /apispec.json HTTP/1.1" 200 -
+2026-02-20 20:45:07,587 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:45:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:45:37,630 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:45:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:46:07,680 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:46:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:46:37,725 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:46:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:47:07,770 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:47:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:47:37,830 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:47:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:48:07,881 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:48:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:48:37,940 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:48:37] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:49:07,995 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:49:07] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:49:38,057 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:49:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:50:08,109 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:50:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:50:38,158 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:50:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:51:08,212 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:51:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:51:38,256 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:51:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:52:08,306 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:52:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:52:38,352 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:52:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:53:08,405 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:53:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:53:38,454 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:53:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:54:08,493 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:54:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:54:38,541 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:54:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:55:08,601 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:55:08] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:55:38,654 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:55:38] "GET /health HTTP/1.1" 200 -
+2026-02-20 20:56:08,715 [INFO] werkzeug: 127.0.0.1 - - [20/Feb/2026 20:56:08] "GET /health HTTP/1.1" 200 -
